@@ -6,10 +6,22 @@ For open-source tools, the docs describe the intended behaviour; the code at a g
 
 A web fetch of a source page returns a summary of one file, usually on the default branch. It cannot show you callers, so it does not count as reading the code.
 
-- **Pin to the release tag** matching the version in question (the latest release if none is given), never the default branch.
-- **With a shell, clone:** `git clone --depth 1 --branch <tag> <repo-url>`, then grep. Public repos need no auth, so clone even when `gh` or the API refuses you.
-- **Without a shell,** fetch raw files at the tag (`https://raw.githubusercontent.com/<owner>/<repo>/<tag>/<path>`), ask for the exact lines, and use the host's code search to find callers. Say in the answer that you could not clone. Tag any caller claim you could not search **[AI INFERRED]**.
-- **Link permalinks** at the tag with the file path and line range.
+- **Find the canonical repo.** Use the one the project's docs or website names (GitHub, GitLab, Codeberg, Gerrit, a self-hosted forge, and so on). A GitHub mirror is fine for reading, but cite the canonical host.
+- **Pin to the release tag** matching the version in question (the latest release if none is given), never the default branch. `git ls-remote --tags <repo-url>` lists the tags on any host.
+- **With a shell, clone:** `git clone --depth 1 --branch <tag> <repo-url>`, then grep. This works the same on every git host, and public repos need no auth. Clone even when a host's CLI or API refuses you.
+- **Without a shell,** fetch raw files at the tag, ask for the exact lines, and use the host's code search to find callers. Say in the answer that you could not clone, and tag any caller claim you could not search **[AI INFERRED]**.
+- **No git repo** (release tarballs only): download the tarball for the version and search it the same way.
+- **Link permalinks** at the tag with the file path and line range, in the host's format.
+
+| Host | Raw file at a tag | Line range in a permalink |
+| --- | --- | --- |
+| GitHub | `https://raw.githubusercontent.com/<owner>/<repo>/<tag>/<path>` | `#L10-L20` |
+| GitLab | `https://<host>/<group>/<project>/-/raw/<tag>/<path>` | `#L10-20` |
+| Bitbucket | `https://bitbucket.org/<workspace>/<repo>/raw/<tag>/<path>` | `#lines-10:20` |
+| Gitea, Forgejo, Codeberg | `https://<host>/<owner>/<repo>/raw/tag/<tag>/<path>` | `#L10-L20` |
+| Gitiles (`*.googlesource.com`) | `https://<host>/<repo>/+/refs/tags/<tag>/<path>?format=TEXT` (base64) | `#10` |
+
+For any other host, find the "raw" or "permalink" button on a file page and copy its URL pattern.
 
 ## Find every component
 

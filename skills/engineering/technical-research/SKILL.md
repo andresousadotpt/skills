@@ -49,7 +49,8 @@ If a docs page comes back truncated or summarised, fetch its source file from th
 
 Search these for bugs, errors, and unexpected behaviour, to find others with the same problem:
 
-- Issues, discussions, and pull requests in the official repository (GitHub, GitLab, Bitbucket, etc.).
+- Issues, discussions, and pull or merge requests in the official repository (GitHub, GitLab, Bitbucket, Codeberg, self-hosted forges).
+- The project's own bug tracker, patch review, or mailing list, when it uses those instead of the forge (Bugzilla, Jira, Launchpad, Gerrit, lore.kernel.org, and similar).
 - Vendor-run forums and Q&A (AWS re:Post, Microsoft Q&A, Google Cloud Community, HashiCorp Discuss, and similar).
 
 Label each by who said it:

@@ -16,7 +16,7 @@ Re-check the most recent answer (or answer the current question) using Tier 1 on
 For source code, quote the key line or two with the **deciding part in bold**, cited as:
 
 ```
-[repo › path/to/file › function or symbol](permalink to tag#Lstart-Lend) · Tier 1 (code) · Version: tag
+[repo › path/to/file › function or symbol](permalink at the tag, with the line range in the host's format) · Tier 1 (code) · Version: tag
 ```
 
 ## What counts as proof
