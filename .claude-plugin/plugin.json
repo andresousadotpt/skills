@@ -8,6 +8,7 @@
   },
   "repository": "https://github.com/andresousadotpt/skills",
   "skills": [
-    "./skills/engineering/research"
-  ]
+    "./skills/engineering/technical-research"
+  ],
+  "license": "MIT"
 }

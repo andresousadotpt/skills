@@ -1,9 +1,9 @@
 ---
-name: research
+name: technical-research
 description: Answer technical questions from primary sources, with tiered citations, [AI INFERRED] tags, and a "Read this" reading list. Use when the user asks how a technical system, tool, or API works, why an error or behaviour happens, or about its limits, defaults, config, versions, or pricing; or asks for sources, proof, or the code behind an answer.
 ---
 
-# Research
+# Technical Research
 
 The user is building the habit of reading primary sources, not just taking answers. Help with the question, always send them to the thing worth reading, and keep what a source says visibly apart from your own reasoning.
 

@@ -28,28 +28,32 @@ jobs:
       - name: Check layout, frontmatter, manifests, links
         run: python3 -I scripts/check_skills.py
 
-      - name: Check plugin version was bumped
-        # Claude Code only ships an update to plugin users when plugin.json's version changes.
+      - name: Require a changeset for skill changes
+        # Each change to a skill or the plugin needs a .changeset/*.md entry for the changelog.
+        # Release commits are exempt: they bump the version and consume the changesets.
         env:
           BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
         run: |
           if [ -z "$BASE_SHA" ] || [ "$BASE_SHA" = "0000000000000000000000000000000000000000" ] \
              || ! git cat-file -e "$BASE_SHA:.claude-plugin/plugin.json" 2>/dev/null; then
-            echo "No previous plugin.json to compare against; skipping."
+            echo "No previous commit to compare against; skipping."
             exit 0
           fi
           if git diff --quiet "$BASE_SHA" HEAD -- skills .claude-plugin; then
-            echo "No skill or manifest changes."
+            echo "No skill or plugin changes."
+            exit 0
+          fi
+          if git diff --name-only --diff-filter=A "$BASE_SHA" HEAD -- .changeset | grep -qv '^.changeset/README.md$'; then
+            echo "Changeset present."
             exit 0
           fi
           version() { python3 -I -c 'import json,sys; print(json.load(sys.stdin)["version"])'; }
-          old=$(git show "$BASE_SHA:.claude-plugin/plugin.json" | version)
-          new=$(version < .claude-plugin/plugin.json)
-          if [ "$old" = "$new" ]; then
-            echo "::error file=.claude-plugin/plugin.json::Skills changed but version is still $new. Bump it so plugin users get the update."
-            exit 1
+          if [ "$(git show "$BASE_SHA:.claude-plugin/plugin.json" | version)" != "$(version < .claude-plugin/plugin.json)" ]; then
+            echo "Release commit (version bumped)."
+            exit 0
           fi
-          echo "Version bumped: $old -> $new"
+          echo "::error::Skills or plugin changed without a changeset. Add .changeset/<name>.md (see .changeset/README.md)."
+          exit 1
 
   workflows:
     name: Audit workflows (zizmor)

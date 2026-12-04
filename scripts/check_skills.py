@@ -2,6 +2,8 @@
 """Validate the skills repo layout and manifests. Standard library only.
 
 Usage: python3 -I scripts/check_skills.py [--tag vX.Y.Z]
+
+--tag also checks the tag matches plugin.json and every changeset was released.
 """
 
 import json
@@ -11,6 +13,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "skills"
+CHANGESETS = ROOT / ".changeset"
+BUMPS = ("patch", "minor", "major")
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+$")
 LINK_RE = re.compile(r"\]\(([^)\s]+)\)")
@@ -42,6 +46,31 @@ def frontmatter(text: str) -> dict[str, str]:
         if sep and not line.startswith((" ", "\t")):
             fields[key.strip()] = value.strip()
     return {}
+
+
+def pending_changesets() -> list[Path]:
+    return sorted(p for p in CHANGESETS.glob("*.md") if p.name != "README.md")
+
+
+def parse_changeset(path: Path) -> dict[str, str]:
+    """Return {'skill', 'bump', 'body'}; missing keys mean an invalid changeset."""
+    text = path.read_text(encoding="utf-8")
+    fm = frontmatter(text)
+    parts = text.split("---", 2)
+    body = parts[2].strip() if fm and len(parts) == 3 else ""
+    return {"skill": fm.get("skill", ""), "bump": fm.get("bump", ""), "body": body}
+
+
+def check_changesets(skill_names: set[str]) -> None:
+    for path in pending_changesets():
+        rel = path.relative_to(ROOT)
+        cs = parse_changeset(path)
+        if cs["skill"] not in skill_names | {"plugin"}:
+            fail(f"{rel}: skill '{cs['skill']}' is not a skill in this repo (or 'plugin')")
+        if cs["bump"] not in BUMPS:
+            fail(f"{rel}: bump must be one of {', '.join(BUMPS)}")
+        if not cs["body"]:
+            fail(f"{rel}: describe what changed below the frontmatter")
 
 
 def check_symlinks() -> None:
@@ -125,22 +154,31 @@ def check_manifests(found: set[str], tag: str | None) -> None:
     elif entry.get("source") not in (".", "./"):
         fail("marketplace.json: plugin source must be './' (this repo)")
 
+    changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+    if not re.search(rf"^## {re.escape(version)}( |$)", changelog, re.M):
+        fail(f"CHANGELOG.md: no '## {version}' section for the current version")
+    if tag is not None and pending_changesets():
+        fail("unreleased changesets remain; run scripts/release.py before tagging")
+
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     for path in sorted(found):
         if f"({path[2:]}/SKILL.md)" not in readme:
             fail(f"README.md: no row linking {path[2:]}/SKILL.md")
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
     tag = None
-    if len(sys.argv) == 3 and sys.argv[1] == "--tag":
-        tag = sys.argv[2]
-    elif len(sys.argv) != 1:
+    if len(argv) == 2 and argv[0] == "--tag":
+        tag = argv[1]
+    elif argv:
         print(__doc__, file=sys.stderr)
         return 2
 
     check_symlinks()
-    check_manifests(check_skills(), tag)
+    found = check_skills()
+    check_changesets({p.rsplit("/", 1)[1] for p in found})
+    check_manifests(found, tag)
     for e in errors:
         print(f"::error::{e}")
     if errors:
