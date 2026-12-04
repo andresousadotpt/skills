@@ -1,0 +1,73 @@
+name: Version
+
+# On every push to main, turn pending changesets into a release: bump plugin.json,
+# write CHANGELOG.md, commit, tag, then start the Release workflow for that tag.
+# A push with no changesets does nothing.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: version
+  cancel-in-progress: false
+
+jobs:
+  version:
+    name: Release pending changesets
+    # Forks that enable Actions never release.
+    if: github.repository == 'andresousadotpt/skills'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # push the release commit and tag
+      actions: write # start the Release workflow
+      pull-requests: read # credit each changeset's pull request in the changelog
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Latest main, not the triggering commit: an earlier run may have pushed a release commit.
+          ref: main
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Look for changesets
+        id: pending
+        run: |
+          if find .changeset -name '*.md' ! -name README.md | grep -q .; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No changesets; nothing to release."
+          fi
+
+      - name: Bump version and write changelog
+        if: steps.pending.outputs.found == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I scripts/release.py version
+
+      - name: Commit, tag and push
+        if: steps.pending.outputs.found == 'true'
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          version="$(python3 -I -c 'import json; print(json.load(open(".claude-plugin/plugin.json"))["version"])')"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet --all --message "Release v$version"
+          git tag "v$version"
+          git push --atomic "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" HEAD:main "v$version"
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+
+      # A tag pushed with GITHUB_TOKEN does not trigger workflows, but a dispatch does.
+      - name: Start the Release workflow
+        if: steps.pending.outputs.found == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ steps.release.outputs.tag }}
+        run: gh workflow run release.yml --repo "$REPO" --ref "$TAG"

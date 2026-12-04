@@ -17,7 +17,7 @@ Thanks for helping. Issues and pull requests are both welcome.
 2. Add a [changeset](.changeset/README.md) for every change to a skill or the plugin. It becomes your line in the changelog, with your name on it.
 3. Run `python3 -I scripts/check_skills.py`. CI runs the same check.
 
-Leave `version` and `CHANGELOG.md` alone; the release sets both.
+Leave `version` and `CHANGELOG.md` alone: merging into `main` releases automatically and sets both. Pull requests are squash-merged, so the pull request title becomes the commit on `main`.
 
 ## Issues written with AI
 

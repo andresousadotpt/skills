@@ -29,15 +29,9 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Every change to a skill comes with a [ch
 
 ## Releasing
 
-Claude Code only ships an update to plugin users when `version` in `.claude-plugin/plugin.json` changes. Changesets pile up on `main` until a release turns them into that bump:
+Claude Code only ships an update to plugin users when `version` in `.claude-plugin/plugin.json` changes. Releases are automatic: when a pull request with changesets merges into `main`, the Version workflow bumps the version (the highest bump among the changesets), writes `CHANGELOG.md`, deletes the changesets, commits `Release vX.Y.Z`, tags it, and starts the Release workflow. A merge without changesets releases nothing.
 
-```sh
-python3 -I scripts/release.py version   # bump version, write CHANGELOG.md, delete changesets
-git commit -am "Release vX.Y.Z" && git push
-git tag vX.Y.Z && git push origin vX.Y.Z
-```
-
-The tag starts the release workflow, which waits for approval in the `release` environment, then checks the tag matches `plugin.json`, packages each skill as `<name>.zip` (ready to upload to claude.ai), attaches build provenance, and publishes the release with that version's changelog as its notes. Verify a download with:
+The Release workflow runs in the `release` environment (deploys only from `v*` tags). It checks the tag matches `plugin.json`, packages each skill as `<name>.zip` (ready to upload to claude.ai), attaches build provenance, and publishes the release with that version's changelog as its notes. To release by hand instead, run `python3 -I scripts/release.py version`, commit, and push a `vX.Y.Z` tag. Verify a download with:
 
 ```sh
 gh attestation verify technical-research.zip --repo andresousadotpt/skills
