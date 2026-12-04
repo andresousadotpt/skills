@@ -47,3 +47,7 @@ gh attestation verify research.zip --repo andresousadotpt/skills
 ```
 
 To stay on a release instead of `main`: `/plugin marketplace add andresousadotpt/skills#v0.2.0`.
+
+## License
+
+[MIT](LICENSE)

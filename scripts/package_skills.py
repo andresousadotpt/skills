@@ -24,6 +24,11 @@ def main() -> None:
                 info.external_attr = 0o644 << 16
                 info.compress_type = zipfile.ZIP_DEFLATED
                 zf.writestr(info, path.read_bytes())
+            # MIT requires the notice to travel with every copy.
+            info = zipfile.ZipInfo(f"{skill.name}/LICENSE", EPOCH)
+            info.external_attr = 0o644 << 16
+            info.compress_type = zipfile.ZIP_DEFLATED
+            zf.writestr(info, (ROOT / "LICENSE").read_bytes())
         print(out.relative_to(ROOT))
 
 
