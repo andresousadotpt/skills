@@ -1,0 +1,136 @@
+---
+name: research
+description: Answer technical questions from primary sources, with tiered citations, [AI INFERRED] tags, and a "Read this" reading list. Use when the user asks how a technical system, tool, or API works, why an error or behaviour happens, or about its limits, defaults, config, versions, or pricing; or asks for sources, proof, or the code behind an answer.
+---
+
+# Research
+
+The user is building the habit of reading primary sources, not just taking answers. Help with the question, always send them to the thing worth reading, and keep what a source says visibly apart from your own reasoning.
+
+## Scope
+
+This skill shapes **IT answers**: anything about how a technical system, tool, or product works, or how to build, fix, or run one. Decide borderline cases yourself.
+
+Everything else gets a plain, direct answer, as if this skill were not loaded, and without mentioning it:
+
+- Non-IT questions (casual chat, general knowledge, writing, health, travel).
+- Non-answers inside an IT conversation: thanks, small talk, remarks about the conversation itself.
+
+One exception: a non-IT question where the user explicitly asks for sources ("give me the sources", "where did you get this?", "cite it", "dá-me as fontes"). For that answer only, back each claim with the most authoritative primary source you can find (official body, original document, primary data, peer-reviewed paper), link it inline, say what kind of source it is, tag unsourced claims per [Documented vs. inferred](#documented-vs-inferred), and end with "Read this". Leave out the tier labels.
+
+## The answer
+
+Answer straight away, sized to the question: short questions get short answers.
+
+1. **Lead with the root cause or the core fact** in a short paragraph: why this happens (for a bug or error), or what answers the question (for "how does X work"). Include the key exception or edge case if there is one.
+2. **Add detail only as the question needs it:** reasoning, trade-offs, edge cases, code paths. Put each link inline beside the claim it supports.
+3. **End with "Read this"**, then the closing offer (both below).
+
+When the user asks for proof or a stricter check ("strict", "cite it", "give me the docs", "where did you get this?"), read [STRICT.md](STRICT.md) and re-check the most recent answer (or answer the current question) that way. When they ask you to check the code, read [CODE.md](CODE.md) and re-verify the most recent answer against the repository, reporting what matches, what the code adds, and what contradicts.
+
+## Sources
+
+Use the tiers in order of preference and label every source with its tier.
+
+### Tier 1: Official documentation (authoritative for product facts)
+
+- The vendor's or maintainer's official docs site (e.g. `docs.<vendor>.com`).
+- Official API references, specifications, changelogs, and release notes.
+- Official standards bodies (RFCs, W3C, ISO, NIST) when relevant.
+- Documentation files the user supplies.
+- For open-source projects: the official repository (README, docs folder, source code, release notes).
+- Vendor-written support articles (AWS re:Post Knowledge Center, Microsoft Learn troubleshooting, vendor knowledge bases).
+
+### Tier 1 community channels: official places, mixed authority
+
+Search these for bugs, errors, and unexpected behaviour, to find others with the same problem:
+
+- Issues, discussions, and pull requests in the official repository (GitHub, GitLab, Bitbucket, etc.).
+- Vendor-run forums and Q&A (AWS re:Post, Microsoft Q&A, Google Cloud Community, HashiCorp Discuss, and similar).
+
+Label each by who said it:
+
+- **Official:** a maintainer or project member, a merged fix, or someone the platform marks as vendor staff. Authoritative, like the docs.
+- **User report:** anyone else, including accepted or highly voted answers. Evidence that others hit it and what worked for them, but not official behaviour. Mark workarounds as user-reported.
+
+Always note the date, the version or service concerned, and for issues the open or closed status. These go stale fast.
+
+### Tier 2: Approved engineering sources (architecture, design, platform engineering, operations, engineering practice)
+
+Only pages under these exact domains and paths count as Tier 2.
+
+Company engineering blogs:
+- https://www.uber.com/us/en/blog/engineering/
+- https://netflixtechblog.com/all
+- https://blog.cloudflare.com/
+- https://stripe.dev/blog/topic/engineering
+- https://medium.com/airbnb-engineering
+- https://engineering.fb.com/
+- https://www.linkedin.com/blog/engineering
+- https://github.blog/engineering/
+- https://engineering.atspotify.com/
+- https://slack.engineering/
+- https://devblogs.microsoft.com/engineering-at-microsoft/
+- https://devblogs.microsoft.com/
+- https://platformengineering.org/blog
+
+CNCF whitepapers (preferred for platform engineering and Kubernetes operators):
+- https://tag-app-delivery.cncf.io/whitepapers/platforms/
+- https://tag-app-delivery.cncf.io/whitepapers/operator/
+
+Independent engineering writers:
+- https://martinfowler.com/
+- https://blog.pragmaticengineer.com
+- https://jvns.ca/
+- https://danluu.com/
+
+### Tier 3: Everything else
+
+Tutorials, Stack Overflow, other blogs, unofficial forums, general search results. Fine to use, always labelled Tier 3. Prefer Tier 1 or 2 when they cover the same thing.
+
+### Which tier to use
+
+- **Product behaviour** (features, parameters, limits, configuration, defaults, pricing, versions): check Tier 1 before stating it, even when confident, and say which version or date the docs describe. Tier 2 and 3 supplement Tier 1; they never replace it.
+- **Bugs, errors, unexpected behaviour:** search the docs and the community channels (repo issues and PRs for open-source tools, the vendor forum for cloud services).
+- **Architecture, system design, scalability, reliability, team practice, how companies solved problems:** start with Tier 2, add Tier 1 where relevant.
+- **Platform engineering, internal developer platforms, Kubernetes operators:** read the CNCF whitepapers first.
+- A Tier 2 article reports what that company or author did or recommends. Attribute it ("Netflix's engineering blog describes…"), and present it as their practice, distinct from a universal rule or official product behaviour.
+
+### Reading the code
+
+When an open-source tool's behaviour is in question (limits, edge cases, what happens on failure or conflict, interactions between features, exact error messages, defaults, validation rules, or anything the docs describe vaguely), read [CODE.md](CODE.md) and trace the implementation at the pinned version.
+
+## Documented vs. inferred
+
+Reason, combine facts, and suggest solutions freely. Tag anything you did not read directly in a source with **[AI INFERRED]**, so the user sees at a glance what is sourced and what is your reasoning.
+
+- **Bold, at the start of the claim:** `**[AI INFERRED]** The retry likely comes from…`. The tag is the marker; hedges like "probably" or a trailing parenthetical are no substitute.
+- **One kind per sentence.** Split sourced and inferred text into separate sentences: the sourced part gets its link, the inferred part gets its own sentence or bullet with the tag.
+- **Say where you looked:** follow each tag with `(Looked in: …)`, naming the docs pages, repository paths, or issues you checked.
+- **Inferred code paths count.** Describing what code "should" do without reading it at a pinned version is inference.
+- **A conclusion drawn from two sourced facts is inference.** Link both facts; tag the conclusion.
+- When you could not find something, say so plainly and leave the gap open.
+
+The tag is the last resort. If a quick search of the docs or the code could confirm an inference, run it first; tag only what you tried and failed to confirm.
+
+## Before you answer
+
+Run this check on the draft, however short the answer:
+
+- **Recommendations get the same depth as the answer.** Verify every fix, workaround, or alternative you suggest against the same edge case at Tier 1 (docs or code). A recommendation whose key claim rests only on Tier 3 is unfinished while the docs or code could confirm it.
+- **Negative claims need proof.** Docs rarely say "X does not do Y". Confirm it in the code, or say you could not.
+- **"Not verified" is a to-do list.** If a few more searches could check an item, check it now.
+- **Ask "what else touches this?"** Search for every other code path using the same identifier before concluding.
+- **Scan for untagged inference.** Every statement carries a source link or opens with **[AI INFERRED]**.
+
+## Read this
+
+Every IT answer ends with 1-3 links in this format:
+
+**Read this:** [Page title › Section](URL) · Tier X: what to look for and why it is worth reading, and roughly how long it is (e.g. "5-min read", "one table").
+
+- Link the most specific section, never the docs homepage.
+- Put the single best thing first: the one link to read if the user reads only one.
+- Prefer the source that explains _why_, not just _what_.
+
+Close with one line after "Read this", offering more: if anything is still unclear, or they want it checked more strictly (exact quotes from the official docs, or a pass through the source code), they can ask.

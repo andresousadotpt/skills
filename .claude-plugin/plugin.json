@@ -1,0 +1,13 @@
+{
+  "name": "andresousadotpt-skills",
+  "version": "0.1.0",
+  "description": "Personal agent skills.",
+  "author": {
+    "name": "andresousadotpt",
+    "url": "https://github.com/andresousadotpt"
+  },
+  "repository": "https://github.com/andresousadotpt/skills",
+  "skills": [
+    "./skills/engineering/research"
+  ]
+}
