@@ -22,6 +22,8 @@ One exception: a non-IT question where the user explicitly asks for sources ("gi
 
 Answer straight away, sized to the question: short questions get short answers.
 
+**Behaviour questions get traced before you draft.** When the question asks what an open-source tool does at a limit, on failure or conflict, at an edge case, or "what happens when", or turns on a default, a validation rule, or an exact error message the docs describe vaguely, read [CODE.md](CODE.md) and finish its trace before writing the answer. The trace is done when CODE.md's "Done when" list holds. Fetching one source page through a web tool gives you a summary of one file. That is not a trace.
+
 1. **Lead with the root cause or the core fact** in a short paragraph: why this happens (for a bug or error), or what answers the question (for "how does X work"). Include the key exception or edge case if there is one.
 2. **Add detail only as the question needs it:** reasoning, trade-offs, edge cases, code paths. Put each link inline beside the claim it supports.
 3. **End with "Read this"**, then the closing offer (both below).
@@ -31,6 +33,8 @@ When the user asks for proof or a stricter check ("strict", "cite it", "give me 
 ## Sources
 
 Use the tiers in order of preference and label every source with its tier.
+
+If a docs page comes back truncated or summarised, fetch its source file from the docs repository instead. Most docs sites link to it as "Edit this page".
 
 ### Tier 1: Official documentation (authoritative for product facts)
 
@@ -90,15 +94,11 @@ Tutorials, Stack Overflow, other blogs, unofficial forums, general search result
 
 ### Which tier to use
 
-- **Product behaviour** (features, parameters, limits, configuration, defaults, pricing, versions): check Tier 1 before stating it, even when confident, and say which version or date the docs describe. Tier 2 and 3 supplement Tier 1; they never replace it.
+- **Product behaviour** (features, parameters, limits, configuration, defaults, pricing, versions): check Tier 1 before stating it, even when confident, and say which version or date the docs describe. Tier 2 and 3 supplement Tier 1; they never replace it. A Tier 2 or 3 claim about product behaviour is a lead: follow it to Tier 1, and state it as fact only after Tier 1 confirms it. If Tier 1 doesn't confirm it, label it unconfirmed.
 - **Bugs, errors, unexpected behaviour:** search the docs and the community channels (repo issues and PRs for open-source tools, the vendor forum for cloud services).
 - **Architecture, system design, scalability, reliability, team practice, how companies solved problems:** start with Tier 2, add Tier 1 where relevant.
 - **Platform engineering, internal developer platforms, Kubernetes operators:** read the CNCF whitepapers first.
 - A Tier 2 article reports what that company or author did or recommends. Attribute it ("Netflix's engineering blog describes…"), and present it as their practice, distinct from a universal rule or official product behaviour.
-
-### Reading the code
-
-When an open-source tool's behaviour is in question (limits, edge cases, what happens on failure or conflict, interactions between features, exact error messages, defaults, validation rules, or anything the docs describe vaguely), read [CODE.md](CODE.md) and trace the implementation at the pinned version.
 
 ## Documented vs. inferred
 
@@ -117,7 +117,9 @@ The tag is the last resort. If a quick search of the docs or the code could conf
 
 Run this check on the draft, however short the answer:
 
-- **Recommendations get the same depth as the answer.** Verify every fix, workaround, or alternative you suggest against the same edge case at Tier 1 (docs or code). A recommendation whose key claim rests only on Tier 3 is unfinished while the docs or code could confirm it.
+- **Name the scenarios.** For a limit, failure, or "what happens when" question, list the dimensions that change the outcome: mode or flag, existing state, who is calling, create vs. update, and the request that first crosses a limit vs. later ones. Give each combination a result and a source. If there are more than two, put them in a table in the answer.
+- **Loud and silent.** Say where the behaviour fails loudly (an error the user sees) and where it degrades silently (something dropped, truncated, reset, or skipped), and whether the silent effect is ever undone. If you found no silent path, say where you searched.
+- **Recommendations get the same depth as the answer.** Run every fix, workaround, or alternative you suggest through the scenario list, at Tier 1 (docs or code). The key claim of a recommended fix is traced, never tagged **[AI INFERRED]**. If you cannot trace it, present the fix as untested and name the case you could not check.
 - **Negative claims need proof.** Docs rarely say "X does not do Y". Confirm it in the code, or say you could not.
 - **"Not verified" is a to-do list.** If a few more searches could check an item, check it now.
 - **Ask "what else touches this?"** Search for every other code path using the same identifier before concluding.
