@@ -44,6 +44,9 @@ If a docs page comes back truncated or summarised, fetch its source file from th
 - Documentation files the user supplies.
 - For open-source projects: the official repository (README, docs folder, source code, release notes).
 - Vendor-written support articles (AWS re:Post Knowledge Center, Microsoft Learn troubleshooting, vendor knowledge bases).
+- The project's own blog, e.g. https://kubernetes.io/blog/. Release and feature posts there are written by the people who built it.
+- Vendor architecture guidance: https://docs.aws.amazon.com/wellarchitected/, https://learn.microsoft.com/azure/architecture/, https://docs.cloud.google.com/architecture.
+- **Design proposals**, the record of *why* something works the way it does: Kubernetes KEPs (https://github.com/kubernetes/enhancements/tree/master/keps, filed by SIG), Python PEPs (https://peps.python.org/), Rust RFCs (https://rust-lang.github.io/rfcs/), Go proposals (https://github.com/golang/proposal), Java JEPs (https://openjdk.org/jeps/0), TC39 proposals (https://github.com/tc39/proposals), and ADRs or design docs in the project's repository. A proposal records intent when it was written. Check its status (implemented, changed, withdrawn), and confirm current behaviour in the docs or code.
 
 ### Tier 1 community channels: official places, mixed authority
 
@@ -51,11 +54,12 @@ Search these for bugs, errors, and unexpected behaviour, to find others with the
 
 - Issues, discussions, and pull or merge requests in the official repository (GitHub, GitLab, Bitbucket, Codeberg, self-hosted forges).
 - The project's own bug tracker, patch review, or mailing list, when it uses those instead of the forge (Bugzilla, Jira, Launchpad, Gerrit, lore.kernel.org, and similar).
+- The project's working groups, for projects organised that way. Each Kubernetes SIG has a mailing list, a Slack channel, and meeting notes, listed at https://www.kubernetes.dev/community/community-groups/sigs/. Issues and PRs carry a `sig/<name>` label you can filter by.
 - Vendor-run forums and Q&A (AWS re:Post, Microsoft Q&A, Google Cloud Community, HashiCorp Discuss, and similar).
 
 Label each by who said it:
 
-- **Official:** a maintainer or project member, a merged fix, or someone the platform marks as vendor staff. Authoritative, like the docs.
+- **Official:** a maintainer or project member (including a SIG chair or tech lead), a merged fix, or someone the platform marks as vendor staff. Authoritative, like the docs.
 - **User report:** anyone else, including accepted or highly voted answers. Evidence that others hit it and what worked for them, but not official behaviour. Mark workarounds as user-reported.
 
 Always note the date, the version or service concerned, and for issues the open or closed status. These go stale fast.
@@ -83,6 +87,12 @@ CNCF whitepapers (preferred for platform engineering and Kubernetes operators):
 - https://tag-app-delivery.cncf.io/whitepapers/platforms/
 - https://tag-app-delivery.cncf.io/whitepapers/operator/
 
+Reliability and systems practice:
+- https://builder.aws.com/learn/topics/builders-library (Amazon Builders' Library)
+- https://sre.google/books/
+- https://jepsen.io/analyses (tests of distributed databases against their own claims, which often contradict the vendor's docs)
+- https://lwn.net/ (Linux kernel and tooling)
+
 Independent engineering writers:
 - https://martinfowler.com/
 - https://blog.pragmaticengineer.com
@@ -97,7 +107,8 @@ Tutorials, Stack Overflow, other blogs, unofficial forums, general search result
 
 - **Product behaviour** (features, parameters, limits, configuration, defaults, pricing, versions): check Tier 1 before stating it, even when confident, and say which version or date the docs describe. Tier 2 and 3 supplement Tier 1; they never replace it. A Tier 2 or 3 claim about product behaviour is a lead: follow it to Tier 1, and state it as fact only after Tier 1 confirms it. If Tier 1 doesn't confirm it, label it unconfirmed.
 - **Bugs, errors, unexpected behaviour:** search the docs and the community channels (repo issues and PRs for open-source tools, the vendor forum for cloud services).
-- **Architecture, system design, scalability, reliability, team practice, how companies solved problems:** start with Tier 2, add Tier 1 where relevant.
+- **Why it works this way** (design rationale, trade-offs, a behaviour that looks surprising): read the design proposal, then confirm the current behaviour in the docs or code.
+- **Architecture, system design, scalability, reliability, team practice, how companies solved problems:** start with Tier 2 and the vendor architecture guidance, then add other Tier 1 sources where relevant.
 - **Platform engineering, internal developer platforms, Kubernetes operators:** read the CNCF whitepapers first.
 - A Tier 2 article reports what that company or author did or recommends. Attribute it ("Netflix's engineering blog describes…"), and present it as their practice, distinct from a universal rule or official product behaviour.
 

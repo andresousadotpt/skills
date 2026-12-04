@@ -25,7 +25,12 @@ For any other host, find the "raw" or "permalink" button on a file page and copy
 
 ## Find every component
 
-A behaviour often spans several pieces: the client that builds the request, the server that enforces the rule, and the shared libraries both import. List every component that touches the identifier and search each one. For example, a Kubernetes apply involves kubectl, the API server, and apimachinery. Cloning `kubernetes/kubernetes` at the release tag gets all three, under `staging/src/k8s.io/`.
+A behaviour often spans several pieces: the client that builds the request, the server that enforces the rule, and the shared libraries both import. List every component that touches the identifier and search each one.
+
+Large projects publish who owns which code. Use that map to find the components instead of guessing:
+
+- **Kubernetes:** `sigs.yaml` in `kubernetes/community` lists each SIG's subprojects, with OWNERS links to the repos and paths each one owns. The SIG's README in the same repo lists its subprojects, and its KEPs are under `keps/sig-<name>/` in `kubernetes/enhancements`. For example, a Kubernetes apply involves kubectl (SIG CLI), and the API server and apimachinery (SIG API Machinery). Cloning `kubernetes/kubernetes` at the release tag gets all three, under `staging/src/k8s.io/`.
+- **Elsewhere:** look for `CODEOWNERS`, `OWNERS`, or `MAINTAINERS` files, and a governance or team page.
 
 ## Search from the limit, not the error
 
