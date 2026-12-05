@@ -2,6 +2,13 @@
 
 Changes to each skill, newest first. Written from [changesets](.changeset/README.md) at release time.
 
+## 1.1.0 (2026-12-05)
+
+### `technical-research`
+
+- [#1](https://github.com/andresousadotpt/skills/pull/1) [`1bc3d95`](https://github.com/andresousadotpt/skills/commit/1bc3d957f0432123bcaeccc03a4529c7c54fa04c) Thanks [@andresousadotpt](https://github.com/andresousadotpt)! - `technical-research` now uses design proposals (KEPs, PEPs, RFCs, JEPs, ADRs) for "why does it work this way?" questions, treats vendor architecture centers and project blogs as Tier 1, and adds the Amazon Builders' Library, Google SRE books, Jepsen and LWN to Tier 2. For Kubernetes, it uses the SIGs (`sigs.yaml`, SIG channels, the `sig/<name>` labels) to find which repos own a behaviour.
+- [#1](https://github.com/andresousadotpt/skills/pull/1) [`8da1001`](https://github.com/andresousadotpt/skills/commit/8da100128f32088a8aa6dd41de3cb0dcff88165e) Thanks [@andresousadotpt](https://github.com/andresousadotpt)! - `technical-research` now traces the code before it answers questions about limits, failures, and edge cases. It clones the repo at the release tag, searches every component from the limit itself rather than only the error message, reports both the loud failures and the silent ones, and runs each recommended fix through a scenario table.
+
 ## 1.0.0 (2026-12-04)
 
 ### `technical-research`
