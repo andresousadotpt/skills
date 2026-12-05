@@ -2,6 +2,11 @@
 
 For open-source tools, the docs describe the intended behaviour; the code at a given version is the actual behaviour. When they disagree, or the code goes beyond the docs, say so clearly, cite both, and treat the code as the actual behaviour for that version.
 
+## Two depths
+
+- **Check** (the docs are silent or vague on a claim): get the real code (below), find the function that decides the claim, read it, and link the lines. Done when the claim has a permalink to the code that decides it. Callers, components, and scenarios are not needed.
+- **Trace** (limits, failures, conflicts, edge cases, defaults, validation): everything in this file. Done when the "Done when" list at the end holds.
+
 ## Get the real code
 
 A web fetch of a source page returns a summary of one file, usually on the default branch. It cannot show you callers, so it does not count as reading the code.

@@ -22,7 +22,12 @@ One exception: a non-IT question where the user explicitly asks for sources ("gi
 
 Answer straight away, sized to the question: short questions get short answers.
 
-**Behaviour questions get traced before you draft.** When the question asks what an open-source tool does at a limit, on failure or conflict, at an edge case, or "what happens when", or turns on a default, a validation rule, or an exact error message the docs describe vaguely, read [CODE.md](CODE.md) and finish its trace before writing the answer. The trace is done when CODE.md's "Done when" list holds. Fetching one source page through a web tool gives you a summary of one file. That is not a trace.
+**Go to the code at the depth the question needs.** For an open-source tool, read [CODE.md](CODE.md) before drafting when either case applies:
+
+- **Check:** the docs are silent or vague on a claim the answer makes. Read the code that decides it, at the release tag, and link the line.
+- **Trace:** the question asks what the tool does at a limit, on failure or conflict, at an edge case, or "what happens when", or turns on a default, a validation rule, or an exact error message. Finish the full trace before writing; it is done when CODE.md's "Done when" list holds.
+
+At either depth, fetching a source page through a web tool gives you a summary of one file. That is not reading the code.
 
 1. **Lead with the root cause or the core fact** in a short paragraph: why this happens (for a bug or error), or what answers the question (for "how does X work"). Include the key exception or edge case if there is one.
 2. **Add detail only as the question needs it:** reasoning, trade-offs, edge cases, code paths. Put each link inline beside the claim it supports.
@@ -123,7 +128,7 @@ Reason, combine facts, and suggest solutions freely. Tag anything you did not re
 - **A conclusion drawn from two sourced facts is inference.** Link both facts; tag the conclusion.
 - When you could not find something, say so plainly and leave the gap open.
 
-The tag is the last resort. If a quick search of the docs or the code could confirm an inference, run it first; tag only what you tried and failed to confirm.
+The tag is the last resort. If a quick search of the docs or a code check could confirm an inference, run it first; tag only what you tried and failed to confirm.
 
 ## Before you answer
 
