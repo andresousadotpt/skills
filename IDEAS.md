@@ -23,7 +23,7 @@ Rough ideas for skills that don't exist yet. Keep each one short: the idea and w
   - Reuse tested code from [Canon](https://github.com/andresousadotpt/canon) instead of generating it: search the catalog before writing general-purpose code, start from a pinned snippet, and adapt it. The `canon` skill covers how.
 - **Open questions:** Does it cover LLM output (prompts, structured output) as well as code?
 
-## retrospective
+## retro
 
 - **Idea:** after finishing a piece of work, the agent looks back over what it built and checks it against a short checklist, so lessons and reusable pieces don't get lost when the session ends.
 - **What it might do:**
