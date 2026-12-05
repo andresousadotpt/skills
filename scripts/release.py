@@ -103,7 +103,7 @@ def cmd_version() -> None:
         path.unlink()
 
     print(f"{old} -> {new}. Review CHANGELOG.md, then:")
-    print(f'  git commit -am "Release v{new}" && git push && git tag v{new} && git push origin v{new}')
+    print(f'  git commit -am "chore(release): v{new}" && git push && git tag v{new} && git push origin v{new}')
 
 
 def cmd_notes(tag: str) -> None:

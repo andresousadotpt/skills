@@ -58,7 +58,7 @@ jobs:
           version="$(python3 -I -c 'import json; print(json.load(open(".claude-plugin/plugin.json"))["version"])')"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit --quiet --all --message "Release v$version"
+          git commit --quiet --all --message "chore(release): v$version"
           git tag "v$version"
           git push --atomic "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" HEAD:main "v$version"
           echo "tag=v$version" >> "$GITHUB_OUTPUT"
