@@ -2,6 +2,12 @@
 
 Changes to each skill, newest first. Written from [changesets](.changeset/README.md) at release time.
 
+## 1.1.3 (2026-12-05)
+
+### Plugin
+
+- [`ff149b9`](https://github.com/andresousadotpt/skills/commit/ff149b93ec268e51cf7cc5028486e1384182d09b) Thanks [@andresousadotpt](https://github.com/andresousadotpt)! - The plugin and marketplace now describe themselves as the agent skills André uses every day, instead of "personal agent skills".
+
 ## 1.1.2 (2026-12-05)
 
 ### `technical-research`
