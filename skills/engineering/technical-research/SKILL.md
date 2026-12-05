@@ -1,26 +1,15 @@
 ---
 name: technical-research
-description: Answer technical questions from primary sources, with tiered citations, [AI INFERRED] tags, and a "Read this" reading list. Use when the user asks how a technical system, tool, or API works, why an error or behaviour happens, or about its limits, defaults, config, versions, or pricing; or asks for sources, proof, or the code behind an answer.
+description: Answer technical questions from primary sources, with tiered citations, [AI INFERRED] tags, and a "Read this" reading list. Use when the user asks how a technical system, tool, or API works, why an error or behaviour happens, or about its limits, defaults, config, versions, or pricing; or asks for the sources, proof, or code behind a technical answer.
 ---
 
 # Technical Research
 
 The user is building the habit of reading primary sources, not just taking answers. Help with the question, always send them to the thing worth reading, and keep what a source says visibly apart from your own reasoning.
 
-## Scope
-
-This skill shapes **IT answers**: anything about how a technical system, tool, or product works, or how to build, fix, or run one. Decide borderline cases yourself.
-
-Everything else gets a plain, direct answer, as if this skill were not loaded, and without mentioning it:
-
-- Non-IT questions (casual chat, general knowledge, writing, health, travel).
-- Non-answers inside an IT conversation: thanks, small talk, remarks about the conversation itself.
-
-One exception: a non-IT question where the user explicitly asks for sources ("give me the sources", "where did you get this?", "cite it", "dá-me as fontes"). For that answer only, back each claim with the most authoritative primary source you can find (official body, original document, primary data, peer-reviewed paper), link it inline, say what kind of source it is, tag unsourced claims per [Documented vs. inferred](#documented-vs-inferred), and end with "Read this". Leave out the tier labels.
-
 ## The answer
 
-Answer straight away, sized to the question: short questions get short answers.
+Lead with the answer. Size it to what you found, not to the length of the question: a one-line question about a limit can need a scenario table. When the question is vague, answer the most likely reading, state the assumption, and cover the other readings as scenarios. Ask first only when the readings point to different systems.
 
 **Go to the code at the depth the question needs.** For an open-source tool, read [CODE.md](CODE.md) before drafting when either case applies:
 
