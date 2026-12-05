@@ -42,3 +42,14 @@ Rough ideas for skills that don't exist yet. Keep each one short: the idea and w
   - For gaps, draft a Canon entry and hand it to the human to open the PR. The `canon` skill covers how.
   - Present the findings as a self-contained HTML report written to the temp directory and opened for the user, like Matt Pocock's `improve-codebase-architecture` does, then dig into whichever finding the user picks.
 - **Open questions:** How does it tell real duplication from code that only looks alike? Where does it end and `retro` begin: is `retro` the same check scoped to one task's changes? Does it share vocabulary with `codebase-design`, or stay focused on reuse rather than module depth?
+
+## teach
+
+- **Idea:** teach the user a new concept or skill over several sessions, like Matt Pocock's [`teach`](https://github.com/mattpocock/skills/tree/main/skills/productivity/teach). The workspace holds the learning state, so each session picks up where the last one stopped.
+- **What it might do:**
+  - Start from a mission: ask why the user wants to learn this, and tie every lesson back to it.
+  - Keep learning records of what the user already knows, and use them to choose the next lesson at the edge of what they can do.
+  - Build each lesson from vetted primary sources and cite them, the way `technical-research` does, instead of relying on what the model remembers.
+  - Write short, self-contained HTML lessons and cheat sheets, with quizzes that use retrieval practice and spacing.
+  - Teach knowledge first, then build skills through tight feedback loops: exercises the user does and the agent checks.
+- **Open questions:** Should it reuse `technical-research` for sourcing, or carry its own rules? Does the workspace live in its own folder, or inside the project the user is learning for? How much of Matt's file layout (mission, resources, learning records) is worth keeping?
