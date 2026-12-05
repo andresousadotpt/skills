@@ -1,6 +1,6 @@
 # skills
 
-Personal agent skills. Skills are grouped by domain: `skills/<domain>/<name>/SKILL.md`.
+The agent skills I use every day, shared for anyone to install, use, and improve. Skills are grouped by domain: `skills/<domain>/<name>/SKILL.md`.
 
 | Skill | What it does |
 |---|---|
@@ -25,7 +25,7 @@ Claude Code as a plugin:
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Every change to a skill comes with a [changeset](.changeset/README.md); [CHANGELOG.md](CHANGELOG.md) lists what changed in each skill, per release.
+Issues and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). Report security problems privately, as [SECURITY.md](SECURITY.md) describes. Every change to a skill comes with a [changeset](.changeset/README.md); [CHANGELOG.md](CHANGELOG.md) lists what changed in each skill, per release.
 
 ## Releasing
 

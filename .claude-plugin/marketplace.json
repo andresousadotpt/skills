@@ -1,12 +1,12 @@
 {
   "name": "andresousadotpt",
   "owner": { "name": "andresousadotpt", "url": "https://github.com/andresousadotpt" },
-  "description": "Personal agent skills, as an installable Claude Code plugin.",
+  "description": "The agent skills André uses every day, as an installable Claude Code plugin.",
   "plugins": [
     {
       "name": "andresousadotpt-skills",
       "source": "./",
-      "description": "Personal agent skills."
+      "description": "The agent skills André uses every day."
     }
   ]
 }

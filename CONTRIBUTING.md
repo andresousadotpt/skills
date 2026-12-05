@@ -1,15 +1,15 @@
 # Contributing
 
-Thanks for helping. Issues and pull requests are both welcome.
+Thanks for helping. Issues and pull requests are both welcome. Everyone here follows the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Where each request goes
 
 | You have | Do this |
 | --- | --- |
-| A bug in a skill | [Open an issue](https://github.com/andresousadotpt/skills/issues/new) with the prompt you used and what the agent did. |
-| An idea for a skill, or a change to one | Open an issue first, so we agree on the problem before anyone writes the fix. |
+| A bug in a skill | [Open a bug report](https://github.com/andresousadotpt/skills/issues/new?template=bug.yml) with the prompt you used and what the agent did. |
+| An idea for a skill, or a change to one | [Open an idea](https://github.com/andresousadotpt/skills/issues/new?template=idea.yml) first, so we agree on the problem before anyone writes the fix. |
 | A fix that's already agreed | Open a pull request. |
-| A security problem | [Report it privately](https://github.com/andresousadotpt/skills/security/advisories/new), never in a public issue. |
+| A security problem | [Report it privately](SECURITY.md), never in a public issue. |
 
 ## Pull requests
 
