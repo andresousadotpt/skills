@@ -2,6 +2,12 @@
 
 Changes to each skill, newest first. Written from [changesets](.changeset/README.md) at release time.
 
+## 1.1.1 (2026-12-05)
+
+### `technical-research`
+
+- [`516839e`](https://github.com/andresousadotpt/skills/commit/516839e5480f68c420ac526dd8cfb249fe54aeb2) Thanks [@andresousadotpt](https://github.com/andresousadotpt)! - `technical-research` now reads the code at two depths. A quick check reads the function behind any claim the docs leave silent or vague. A full trace, for limits, failures and edge cases, follows every caller and scenario. Both read the actual code at the release tag, never a fetched summary.
+
 ## 1.1.0 (2026-12-05)
 
 ### `technical-research`
