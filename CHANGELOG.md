@@ -2,6 +2,12 @@
 
 Changes to each skill, newest first. Written from [changesets](.changeset/README.md) at release time.
 
+## 1.1.2 (2026-12-05)
+
+### `technical-research`
+
+- [`aff170b`](https://github.com/andresousadotpt/skills/commit/aff170b10acec921cad490ae7792c57b0b8bf6d2) Thanks [@andresousadotpt](https://github.com/andresousadotpt)! - `technical-research` now sizes answers to what it found rather than to the length of the question, and answers vague questions by covering each reading as a scenario instead of narrowing early. Its description alone now decides when it applies; a request for sources triggers it only for technical answers.
+
 ## 1.1.1 (2026-12-05)
 
 ### `technical-research`
