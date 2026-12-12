@@ -60,7 +60,7 @@ Rough ideas for skills that don't exist yet. Keep each one short: the idea and w
 - **What it might do:**
   - Build on [blader/humanizer](https://github.com/blader/humanizer), an existing skill that rewrites text using Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), the field guide WikiProject AI Cleanup uses to catch chatbot prose.
   - Ground the positive rules in published writing standards rather than taste:
-    - [ISO 24495-1:2023](https://www.iso.org/standard/78907.html), *Plain language — Part 1: Governing principles and guidelines*. The closest thing to an ISO for writing. Its principles: readers get what they need (relevant), can find it (findable), can understand it, and can use it.
+    - [ISO 24495-1:2023](https://www.iso.org/standard/78907.html), _Plain language — Part 1: Governing principles and guidelines_. The closest thing to an ISO for writing. Its principles: readers get what they need (relevant), can find it (findable), can understand it, and can use it.
     - [ASD-STE100](https://www.asd-ste100.org/) Simplified Technical English. Issue 9 (January 2025) made it an international standard. It's a controlled language with a fixed dictionary and writing rules, like one topic per sentence and active voice for instructions. Too strict for most prose, but its rules are concrete enough to check. An `asd-ste100` skill already exists that could cover this part.
     - The [US federal plain language guidance](https://digital.gov/guides/plain-language) (formerly plainlanguage.gov), written to support the Plain Writing Act of 2010.
     - On the RFC side, [RFC 7322](https://www.rfc-editor.org/rfc/rfc7322) (the RFC Style Guide) and [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119)/[RFC 8174](https://www.rfc-editor.org/rfc/rfc8174) (MUST, SHOULD, MAY). These cover formatting and requirement wording, not prose style, so they only help with specs.
@@ -68,3 +68,9 @@ Rough ideas for skills that don't exist yet. Keep each one short: the idea and w
   - Work two ways: a checklist the agent follows while writing, and a review pass that finds the tells in a draft and rewrites them.
   - Keep the tell list as a file the skill loads, so it's easy to update as models change how they write.
 - **Open questions:** Should "human" mean plain language in general, or the user's own voice, learned from samples of their writing? Should it trigger on its own whenever the agent writes for people, or only when asked? The Wikipedia guide says its signs are hints, not proof, so how do we stop the skill from stripping out things good human writers also do? Can we measure the result, e.g. blind comparisons, rather than trusting the checklist?
+
+## code-review-reusability (rename me for easier skill name, or more specific skill name)
+
+- **Idea:** Like ponytail, but can we have a way (a tool? just this skill?) to be able to analyze a codebase for code that can be reused.
+- **What it might do:**
+- **Open questions:** Can we somehow make this output deterministic, with deterministic tool? Kinda hard, since a code could indeed be reused but just coded differently, but fundamentally does the same.
