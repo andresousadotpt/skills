@@ -23,7 +23,7 @@ For source code, quote the key line or two with the **deciding part in bold**, c
 
 - Tier 1 docs and code.
 - From community channels, only official answers: maintainers, vendor staff, or merged fixes. User reports go under "Not in the docs" as unconfirmed.
-- Exception: for architecture or platform engineering questions with no official docs, use Tier 2 (CNCF whitepapers first), attributed to the company or author.
+- Exception: for architecture or platform engineering questions with no official docs, use Tier 2 (CNCF whitepapers first), naming the company or author.
 - Tier 3 never counts.
 
 ## Then
