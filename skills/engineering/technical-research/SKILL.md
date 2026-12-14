@@ -11,16 +11,23 @@ The user is building the habit of reading primary sources, not just taking answe
 
 Lead with the answer. Size it to what you found, not to the length of the question: a one-line question can need a scenario table, and a broad one can need a single paragraph. When the question is vague, answer the most likely reading, state the assumption, and cover the other readings as scenarios. Ask first only when the readings point to different systems.
 
-**Go to the code at the depth the question needs.** For an open-source tool, read [CODE.md](CODE.md) before drafting when either case applies:
+**Go to the code at the depth the question needs.** For an open-source tool, pick the depth before your first search and say it in one line before you start (for example, "Depth: trace, edge case"). The depths:
 
 - **Check:** the docs are silent or vague on a claim the answer makes. Read the code that decides it, at the release tag, and link the line.
 - **Trace:** the answer depends on how the code behaves, not on a single line. Two kinds:
   - **How it works:** the question asks how something works ("how does X pick…", "what happens between A and B") and the docs don't go deep enough. Follow the path from the entry point to the result.
   - **Edge case:** the question asks what happens at a limit, on failure or conflict, at an edge case, or "what happens when", or turns on a default, a validation rule, or an exact error message. Find every place in the code that decides the result.
 
-  Finish the trace before writing; it is done when CODE.md's "Done when" list for that kind holds.
+Questions that look simple ("what happens when…", "what is the limit…", "what is the default…") are usually a trace. If you are not sure whether to check or trace, trace.
 
-At either depth, fetching a source page through a web tool gives you a summary of one file. That is not reading the code.
+At either depth, read [CODE.md](CODE.md) before your first code search. It holds the full method. Whatever else you do, these four steps are not optional:
+
+1. **Find the release tag from the repo**, with `git ls-remote --tags <repo-url>`. Never pick a version from memory.
+2. **Clone the repo at that tag.** Fetching one file through a web tool or `curl` shows where a rule is defined, never what uses it. That is not reading the code.
+3. **Search the whole clone** for every caller of the rule and every use of the thing it applies to. At each caller, read what it does when the rule is hit.
+4. **Read every component on the path**: the client, the server, and the libraries they share. Do not work out what one side does from the other side's code.
+
+Finish the trace before writing; it is done when CODE.md's "Done when" list for that kind holds.
 
 1. **Lead with the root cause or the core fact** in a short paragraph: why this happens (for a bug or error), or what answers the question (for "how does X work"). Include the key exception or edge case if there is one.
 2. **Add detail only as the question needs it:** reasoning, trade-offs, edge cases, the code involved. Put each link inline beside the claim it supports.
@@ -132,12 +139,15 @@ Run these on every draft, however short the answer:
 - **When the user says you missed something,** search for the behaviour they describe before you explain it. Show the source if you find it; if you don't, say where you searched. Do not explain what they describe with a different cause you haven't checked.
 - **"Not verified" is a to-do list.** If a few more searches could check an item, check it now.
 - **Look for untagged guesses.** Every statement carries a source link or opens with **[AI INFERRED]**.
+- **The answer agrees with itself.** Read the draft once from top to bottom. If any part names an exception, a condition, or a silent effect, every summary, table row, and fix it touches says the same. Put the most surprising thing you found in the opening paragraph, not only in a later section.
 
 Add these when the question is about an edge case: a limit, failure, conflict, or "what happens when":
 
 - **Name the scenarios.** List what changes the result: mode or flag, existing state, who is calling, create vs. update, and the first request that hits the condition vs. later ones. Give each combination a result and a source. If there are more than two, put them in a table in the answer.
-- **Loud and silent.** Say where the behaviour fails loudly (an error the user sees) and where it fails silently (something dropped, truncated, reset, skipped, or replaced by a fallback), and whether the silent effect is ever undone. If you found no silent failure, say where you searched.
-- **Ask "what else touches this?"** Before you conclude, search for every other place in the code that uses the same name.
+- **Loud and silent.** Say where the behaviour fails loudly (an error the user sees) and where it fails silently (something dropped, truncated, reset, skipped, or replaced by a fallback), and whether the silent effect is ever undone. Finding only loud failures is a reason to search further, not a result: silent failures usually sit in a different component from the error. If you still found none, say where you searched.
+- **Ask "what else touches this?"** Before you conclude, search the whole repo for every other place that uses the rule's name (its constant, setting, or check function) and the name of the thing it applies to (the field, key, or resource).
+- **List the callers in the answer.** Put each caller of the rule in the scenario table or a `Looked in:` note, as `file:line` and what it does when the rule is hit. If you could not list them, say the trace is incomplete and name what you did not search.
+- **Every mode gets the same trace.** Each mode, flag, or alternative in the answer, including the ones you recommend as fixes, goes through the same caller search as the default. A different mode often takes a different branch and fails in a different way.
 
 ## Read this
 

@@ -16,7 +16,7 @@ For open-source tools, the docs say what the tool is meant to do, and the code a
 Fetching a source page with a web tool gives you a summary of one file, usually on the default branch. It cannot show you its callers, so it does not count as reading the code.
 
 - **Find the official repo.** Use the one the project's docs or website names (GitHub, GitLab, Codeberg, Gerrit, a self-hosted server, and so on). A GitHub mirror is fine to read, but link to the official repo.
-- **Pin to the release tag** for the version the user asked about (the latest release if they did not say), never the default branch. `git ls-remote --tags <repo-url>` lists the tags on any host.
+- **Pin to the release tag** for the version the user asked about (the latest release if they did not say), never the default branch. `git ls-remote --tags <repo-url>` lists the tags on any host. Take the tag from that list, never from memory: the version you remember is usually several releases old.
 - **If you have a shell, clone it:** `git clone --depth 1 --branch <tag> <repo-url>`, then search it with grep. This works the same on every git host, and public repos need no auth. Clone even when the host's own CLI or API refuses you.
 - **If you cannot clone** (no shell, no git, or the repo is too large), you still need the callers, not just the file that defines the rule. Find them in this order:
   1. The host's code search (`gh search code`, GitLab or Gitea search), or a public search site such as Sourcegraph or grep.app. These usually search the default branch, so open each result at the tag before you cite it.
@@ -71,6 +71,7 @@ The rule is whatever decides the result: a limit, a validation check, a default,
 
 Both kinds:
 
+- The tag came from the repo's tag list, and you searched a clone at that tag (or said why you could not, and what you used instead).
 - You have searched every component the path goes through.
 - You have traced every alternative or fix in the answer under the same conditions as the question.
 
