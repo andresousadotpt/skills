@@ -14,7 +14,12 @@ A web fetch of a source page returns a summary of one file, usually on the defau
 - **Find the canonical repo.** Use the one the project's docs or website names (GitHub, GitLab, Codeberg, Gerrit, a self-hosted forge, and so on). A GitHub mirror is fine for reading, but cite the canonical host.
 - **Pin to the release tag** matching the version in question (the latest release if none is given), never the default branch. `git ls-remote --tags <repo-url>` lists the tags on any host.
 - **With a shell, clone:** `git clone --depth 1 --branch <tag> <repo-url>`, then grep. This works the same on every git host, and public repos need no auth. Clone even when a host's CLI or API refuses you.
-- **Without a shell,** fetch raw files at the tag, ask for the exact lines, and use the host's code search to find callers. Say in the answer that you could not clone, and tag any caller claim you could not search **[AI INFERRED]**.
+- **When you cannot clone** (no shell, no git access, or the repo is too large), you still need the callers, not just the file that defines the limit. Get them, in this order:
+  1. The host's code search (`gh search code`, GitLab or Gitea search), or a public index such as Sourcegraph or grep.app. These usually index the default branch, so open each hit at the tag before citing it.
+  2. Raw files at the tag (table below) for the exact lines, starting with the test files next to the check.
+  3. The project's history: search merged PRs and issues for the constant and the check function's name. A silent path is often named in a PR title.
+
+  Say in the answer that you could not clone and which of these you used. If none of them can list the callers, the trace is partial: name the components you could not search, tag any caller claim **[AI INFERRED]**, and make no negative claim about those components.
 - **No git repo** (release tarballs only): download the tarball for the version and search it the same way.
 - **Link permalinks** at the tag with the file path and line range, in the host's format.
 
@@ -41,9 +46,9 @@ Large projects publish who owns which code. Use that map to find the components 
 
 The error string leads to the one path that fails loudly. Start there, then widen the search:
 
-1. Grep for the constant, config key, or flag itself, and every function that reads or wraps it.
-2. Grep for every caller of those functions, across every component.
-3. At each call site, read what the caller does when the check fails. It may return an error, delete, truncate, skip, fall back, retry, or log and continue. Record each call site and what it does. Different callers often handle the same condition differently.
+1. Grep from two starting points: the limit itself (the constant, config key, or flag, and every function that reads or wraps it) and the thing it limits (the field, key, or resource name). Each finds call sites the other misses.
+2. Grep for every caller of those functions, across the whole repository at the tag, not only the component you started in.
+3. At each call site, read what the caller does when the check fails. It may return an error, delete, truncate, skip, fall back, retry, or log and continue. Record each call site and what it does. Different callers often handle the same condition differently. **A caller that handles the failure itself instead of returning it is a silent path.** Look hardest at wrappers and post-processing steps that run after the main request has already succeeded, often in a different component from the one that rejects loudly.
 4. For anything that is quietly removed, reset, or no longer maintained, find out whether it is ever restored, and under what condition.
 
 ## Go deep
@@ -53,7 +58,7 @@ The error string leads to the one path that fails loudly. Start there, then wide
 
 ## Done when
 
-- Every call site of the limit or check is listed with what it does on failure.
+- Every call site of the limit or check is listed with what it does on failure, and that list is in the answer (`file:line` and the outcome, in the scenario table or the "Looked in" note). A step you skipped then shows up as a missing call site, not as a confident claim.
 - Every component in the request path has been searched.
 - Every alternative or fix in the answer has been traced under the same edge case.
 - Every row of the answer's scenario list has a code, test, or docs reference.
