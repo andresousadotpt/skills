@@ -2,6 +2,12 @@
 
 Changes to each skill, newest first. Written from [changesets](.changeset/README.md) at release time.
 
+## 1.1.5 (2026-12-14)
+
+### `technical-research`
+
+- [#4](https://github.com/andresousadotpt/skills/pull/4) [`a582677`](https://github.com/andresousadotpt/skills/commit/a5826773a5b5c22a6919e91b129180d9f5ca8677) Thanks [@andresousadotpt](https://github.com/andresousadotpt)! - `technical-research` now names the depth before it searches, and always takes the release tag from the repo, clones it, and searches every caller of the rule. It also lists the callers in edge-case answers and checks that the answer agrees with itself, so a silent failure found in one section is not contradicted in another.
+
 ## 1.1.4 (2026-12-14)
 
 ### `technical-research`
