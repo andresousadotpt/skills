@@ -4,7 +4,9 @@ The agent skills I use every day, shared for anyone to install, use, and improve
 
 | Skill | What it does |
 |---|---|
+| [`pr-handoff`](skills/engineering/pr-handoff/SKILL.md) | Takes one issue to a reviewed pull request when several agents share the work: what a brief holds, which checks a change needs, and when to stop for a person. |
 | [`technical-research`](skills/engineering/technical-research/SKILL.md) | Answers technical questions from primary sources: tiered citations, `[AI INFERRED]` tags, and a "Read this" reading list. |
+| [`writing-style`](skills/writing/writing-style/SKILL.md) | Writes and edits text that people read, in plain English based on ISO 24495-1. |
 
 ## Install
 
