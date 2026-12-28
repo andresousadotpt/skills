@@ -34,7 +34,9 @@ Each extra agent costs time and tokens, so match the checks to the risk.
 |---|---|
 | **Small**: docs, copy, a contained fix | The author's own checks, then a review |
 | **Normal**: behavior that a user or caller can see | The same, plus functional or end-to-end tests for the changed flow, plus docs if the change makes any of them wrong |
-| **Sensitive**: sign-in, permissions, money, secrets, personal data, untrusted input, a new dependency or outside host, a deploy that must happen in a set order | The same, plus a threat model before the code and a security review of the pull request |
+| **Sensitive**: sign-in, permissions, money, secrets, personal data, untrusted input, a new dependency or outside host, a deploy that must happen in a set order | The same, plus a threat model before the code and a security review of both the threat model and the pull request |
+
+The developer writes the design documents: threat models, decision records (ADRs) and proposals (RFCs). The security reviewer checks them and doesn't write them, so that nobody approves their own work.
 
 If a change adds a screen or alters how one looks, a mockup comes before the code, and the owner approves it. The brief to the developer then holds the images, the frame names, and how each state behaves.
 
