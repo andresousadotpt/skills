@@ -8,7 +8,9 @@
   },
   "repository": "https://github.com/andresousadotpt/skills",
   "skills": [
-    "./skills/engineering/technical-research"
+    "./skills/engineering/pr-handoff",
+    "./skills/engineering/technical-research",
+    "./skills/writing/writing-style"
   ],
   "license": "MIT"
 }
