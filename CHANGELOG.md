@@ -2,6 +2,16 @@
 
 Changes to each skill, newest first. Written from [changesets](.changeset/README.md) at release time.
 
+## 1.2.0 (2026-12-28)
+
+### `pr-handoff`
+
+- [#5](https://github.com/andresousadotpt/skills/pull/5) [`16dfdd6`](https://github.com/andresousadotpt/skills/commit/16dfdd6ea37584fda1b5946ddf8832fb52f2c741) Thanks [@openbotgit[bot]](https://github.com/openbotgit[bot])! - New skill for agents that share work on one issue. It covers the brief, the checks that fit the risk, the review verdict, and when to stop and ask a person.
+
+### `writing-style`
+
+- [#5](https://github.com/andresousadotpt/skills/pull/5) [`16dfdd6`](https://github.com/andresousadotpt/skills/commit/16dfdd6ea37584fda1b5946ddf8832fb52f2c741) Thanks [@openbotgit[bot]](https://github.com/openbotgit[bot])! - New skill for text that people read. It gives plain-English rules based on ISO 24495-1 and a check to run before you deliver the text.
+
 ## 1.1.5 (2026-12-14)
 
 ### `technical-research`
