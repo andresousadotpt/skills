@@ -2,6 +2,12 @@
 
 Changes to each skill, newest first. Written from [changesets](.changeset/README.md) at release time.
 
+## 1.3.0 (2026-12-29)
+
+### `pr-handoff`
+
+- [#6](https://github.com/andresousadotpt/skills/pull/6) [`acff1a5`](https://github.com/andresousadotpt/skills/commit/acff1a51cfca1bc773e1625f51e03513acb395e5) Thanks [@openbotgit[bot]](https://github.com/openbotgit[bot])! - `pr-handoff` now lets an agent merge without asking when the project's own merge rules allow it and the change touches nothing on a short list of risky things, such as sign-in, personal data or a new dependency. If the agent can't tell, or a question to the owner is open, it doesn't merge. An approval to merge covers only the commit it named.
+
 ## 1.2.0 (2026-12-28)
 
 ### `pr-handoff`
