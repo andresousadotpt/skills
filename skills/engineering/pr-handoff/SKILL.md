@@ -65,4 +65,4 @@ Another agent's report is a claim until you see what supports it. Say what you r
 
 ## Stop for a person
 
-Ask the owner before you merge, deploy, release, touch production, spend money, delete something you didn't create, or weaken a check to get past it. An approval covers that one action, once. In many repositories a merge also deploys, so treat a merge as a release until you know otherwise.
+Ask the owner before you deploy, release, touch production, spend money, delete something you didn't create, or weaken a check to get past it. Ask before you merge too, unless the owner's own rules for that project let you merge that kind of change. If you can't tell, ask. An approval covers that one action, once, and for a merge only the commit it named. In many repositories a merge also deploys, so treat a merge as a release until you know otherwise.
